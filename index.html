@@ -16,6 +16,35 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
 :root {
+  --deep-purple: #18181b;
+  --purple: #3f3f46;
+  --purple-mid: #52525b;
+  --purple-light: #a1a1aa;
+  --pink: #71717a;
+  --pink-light: #d4d4d8;
+  --pink-pale: #f4f4f5;
+  --gold: #d4af37;
+  --gold-light: #f5e07a;
+  --cream: #fafafa;
+  --cream-dark: #f4f4f5;
+  --white: #ffffff;
+  --text-dark: #18181b;
+  --text-mid: #3f3f46;
+  --text-light: #71717a;
+  --shadow: 0 8px 32px rgba(24,24,27,0.16);
+  --shadow-lg: 0 20px 60px rgba(24,24,27,0.24);
+  --glow-purple: 0 0 30px rgba(82,82,91,0.3);
+  --glow-pink: 0 0 30px rgba(113,113,122,0.22);
+  --gradient-hero: linear-gradient(135deg, #09090b 0%, #18181b 42%, #3f3f46 72%, #52525b 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  --gradient-gold: linear-gradient(135deg, #d4af37, #f5e07a, #d4af37);
+  --gradient-pink: linear-gradient(135deg, #52525b, #a1a1aa);
+  --gradient-purple: linear-gradient(135deg, #18181b, #52525b);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+body.theme-purple {
   --deep-purple: #3d0066;
   --purple: #6a0dad;
   --purple-mid: #8b35d6;
@@ -23,11 +52,8 @@
   --pink: #e91e8c;
   --pink-light: #f472b6;
   --pink-pale: #fce7f3;
-  --gold: #d4af37;
-  --gold-light: #f5e07a;
   --cream: #fff8f0;
   --cream-dark: #f5ede0;
-  --white: #ffffff;
   --text-dark: #1a0033;
   --text-mid: #4a2060;
   --text-light: #8b6fa8;
@@ -36,12 +62,8 @@
   --glow-purple: 0 0 30px rgba(138,53,214,0.4);
   --glow-pink: 0 0 30px rgba(233,30,140,0.35);
   --gradient-hero: linear-gradient(135deg, #1a0033 0%, #3d0066 40%, #6a0dad 70%, #9c27b0 100%);
-  --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
-  --gradient-gold: linear-gradient(135deg, #d4af37, #f5e07a, #d4af37);
   --gradient-pink: linear-gradient(135deg, #e91e8c, #f472b6);
   --gradient-purple: linear-gradient(135deg, #6a0dad, #8b35d6);
-  --radius: 20px;
-  --radius-sm: 12px;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -348,6 +370,8 @@ body {
 .leader-avatar img { width:100%;height:100%;object-fit:cover; }
 .leader-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:#fff; margin-bottom:4px; }
 .leader-role { font-size:12px; color:var(--gold); font-weight:600; letter-spacing:0.05em; }
+.leader-meta { margin-top:8px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.leader-meta-pill { font-size:10px; font-weight:700; color:#fff; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:4px 8px; letter-spacing:0.02em; }
 .leader-card-body { padding:24px 24px 20px; }
 .leader-desc { font-size:13px; color:var(--text-light); line-height:1.6; margin-bottom:16px; }
 .leader-links { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
@@ -1870,6 +1894,7 @@ body.dark .filter-btn, body.dark .admin-search input { background:#1a0035; color
               <div class="form-group"><label>Email</label><input type="email" id="setEmail"></div>
               <div class="form-group"><label>Facebook URL</label><input type="url" id="setFacebook"></div>
               <div class="form-group"><label>College Timing</label><input type="text" id="setTiming"></div>
+              <div class="form-group"><label>Website Theme</label><select id="setThemeAccent"><option value="zinc">Zinc (Primary)</option><option value="purple">Classic Purple (Secondary)</option></select></div>
             </div>
             <div class="form-group"><label>Website Logo</label><input type="text" id="setLogo" disabled placeholder="Exact college logo is built into this portable file"></div>
             <div class="form-group"><label>Address</label><input type="text" id="setAddress"></div>
@@ -2187,8 +2212,9 @@ body.dark .filter-btn, body.dark .admin-search input { background:#1a0035; color
 // ===================== DEFAULT SEED DATA =====================
 const DEFAULT_LEADERS = [
   {
-    id:'namra', name:'Namra Ahmad', role:'Public Relations Officer (PRO)', emoji:'👩‍💼',
+    id:'namra', name:'Namra Ahmad', role:'Public Relations Officer (PRO) | PhD in Clinical Genetics', emoji:'👩‍💼',
     shortDesc:'Namra Ahmad represents the communication, outreach, and public relationship vision of Pak Scholars College. Her role highlights transparency, community connection, and student support.',
+    email:'Namraahmad173@gmail.com',
     linkedin:'https://www.linkedin.com/in/namra-ahmad-830537283',
     researchgate:'https://www.researchgate.net/profile/Namra-Ahmad-2',
     orcid:'https://orcid.org/0009-0007-5256-1159',
@@ -2211,10 +2237,10 @@ We warmly invite prospective students, parents, educators, professionals, and co
 Together, we can create a learning environment that inspires excellence, encourages innovation, promotes lifelong learning, and contributes to the progress of our society.
 
 Thank you for your trust and support. We look forward to welcoming you to Pak Scholars College.`,
-    sig:'Namra Ahmad\nPublic Relations Officer\nPak Scholars College'
+    sig:'Namra Ahmad\nPublic Relations Officer\nPhD in Clinical Genetics\nPak Scholars College'
   },
   {
-    id:'seema', name:'Seema Bibi', role:'PhD Botany', emoji:'👩‍🔬',
+    id:'seema', name:'Seema Bibi', role:'Director | PhD Botany', emoji:'👩‍🔬',
     shortDesc:'Seema Bibi represents academic guidance, women\'s education, research, and character development. Her message reflects the college\'s commitment to empowering girls through education and practical training.',
     fullMsg:`Welcome to Pak Scholars College.
 
@@ -2243,10 +2269,10 @@ To our students, I say: take every opportunity to learn, work hard, and never th
 If you do well, you will build your own future and support your family, community, and country.
 
 May Allah Almighty bless our college and help us keep growing and doing well.`,
-    sig:'Seema Bibi\nPhD Botany'
+    sig:'Seema Bibi\nDirector\nPhD Botany'
   },
   {
-    id:'aiman', name:'Aiman Mehwish', role:'Chief Executive Officer (CEO) | PhD Scholar Botany | Professional Beautician & Aesthetic Educator', emoji:'👩‍💻',
+    id:'aiman', name:'Aiman Mehwish', role:'Chief Executive Officer (CEO) | PhD in Botany | Professional Beautician & Aesthetic Educator', emoji:'👩‍💻',
     shortDesc:'Aiman Mehwish represents the leadership and vision of Pak Scholars College. Her profile highlights commitment to women\'s education, healthcare, beauty, aesthetics, technology, research, and career-oriented training.',
     fullMsg:`"Education is the most powerful investment we can make in the future of our daughters, our communities, and our nation."
 
@@ -2271,7 +2297,7 @@ We want to create a culture where talent is valued, achievements are celebrated,
 To every student who joins Pak Scholars College, I say: dream big, work hard, and believe in yourself. Your education is not only a way to get a job; it is a way to grow, serve, lead, and succeed throughout life.
 
 Together, let us educate, innovate, inspire, and lead.`,
-    sig:'Aiman Mehwish\nChief Executive Officer\nPhD Scholar Botany | Professional Beautician & Aesthetic Educator'
+    sig:'Aiman Mehwish\nChief Executive Officer\nPhD in Botany | Professional Beautician & Aesthetic Educator'
   }
 ];
 
@@ -2279,7 +2305,7 @@ const DEFAULT_COURSES = [
   { id:'beautician', name:'Beautician Course', emoji:'💄', category:'Beauty & Aesthetics', duration:'3–6 Months', desc:'Train in makeup, skin care, hair styling, facial treatments, bridal makeup, salon management, and professional beauty services.', highlights:['Professional makeup & bridal skills','Skin care & facial treatments','Hair styling & hair care','Salon management','Business startup guidance'], careers:['Salon owner/worker','Beauty trainer','TEVTA instructor','Women Dev. Dept. assistant','Bridal makeup artist'], color:'#fce4ec' },
   { id:'aesthetic', name:'Aesthetic Course', emoji:'✨', category:'Beauty & Aesthetics', duration:'1 Year', desc:'Modern aesthetic and skincare techniques, facial treatments, skin care procedures, aesthetic equipment training, hygiene, and client handling under professional supervision.', highlights:['Modern aesthetic techniques','Skincare procedures','Equipment training','Client management','Professional practice'], careers:['Aesthetic clinics','Skincare studios','Beauty wellness centers','Aesthetic educator','Self-employment'], color:'#f3e8ff' },
   { id:'english', name:'English Language Course', emoji:'🗣️', category:'Language', duration:'3 Months', desc:'Improve speaking, writing, reading, listening, pronunciation, grammar, confidence, communication skills, and interview preparation.', highlights:['Speaking & communication','Grammar & writing','Interview skills','Public dealing confidence','Office communication'], careers:['Teacher assistant','Receptionist','Office assistant','Customer service','Government school support'], color:'#e0f2fe' },
-  { id:'dressmaking', name:'Dress Making Course', emoji:'🧵', category:'Fashion & Design', duration:'3–6 Months', desc:'Measurement, cutting, stitching, dress designing, pattern making, fabric selection, finishing, and practical tailoring training.', highlights:['Measurement & cutting','Pattern making','Fabric knowledge','Professional finishing','Business skills'], careers:['Boutique worker','Tailoring center','Fashion studio','TEVTA instructor','Own dressmaking business'], color:'#fef3c7' },
+  { id:'dressmaking', name:'Dress Making Course', emoji:'🧵', category:'Fashion & Design', duration:'3–6 Months', desc:'Measurement, cutting, stitching, dress designing, pattern making, fabric selection, finishing, and practical tailoring training. Students who successfully complete the Dress Making course at Pak Scholar’s College will gain practical skills in stitching, designing, cutting, and finishing garments. After graduation, they will be capable of starting their own professional dress-making work under their personal brand name, Zma Libas, allowing them to earn independently and build a respected identity in the fashion and clothing field.', highlights:['Measurement & cutting','Pattern making','Fabric knowledge','Professional finishing','Business skills','Zma Libas brand-building guidance'], careers:['Boutique worker','Tailoring center','Fashion studio','TEVTA instructor','Own dressmaking business','Independent Zma Libas clothing identity'], color:'#fef3c7' },
   { id:'fashion', name:'Fashion Designing Course', emoji:'👗', category:'Fashion & Design', duration:'6 Months', desc:'Creative design, sketching, color combination, fabric knowledge, stitching concepts, fashion trends, boutique management, and clothing design.', highlights:['Creative designing & sketching','Color & fabric theory','Fashion trend awareness','Boutique management','Business skills'], careers:['Fashion studio','Boutique manager','Clothing brand','Skill trainer','Self-employment'], color:'#fce7f3' },
   { id:'dit', name:'DIT – Diploma in IT', emoji:'💻', category:'Computer & IT', duration:'1 Year', desc:'Computer basics, MS Office, typing, internet, database basics, networking basics, software use, and IT skills for professional and government-sector jobs.', highlights:['MS Office (Word/Excel/PPT)','Internet & email skills','Typing & data entry','Database basics','Networking fundamentals'], careers:['Data Entry Operator','Computer Operator','Office Assistant','NADRA/WAPDA IT support','Government school lab assistant'], color:'#dbeafe' },
   { id:'cit', name:'CIT – Certificate in IT', emoji:'🖥️', category:'Computer & IT', duration:'6 Months', desc:'Basic computer skills, MS Office, internet use, typing, file management, email, and office productivity tools.', highlights:['Basic computer operations','MS Office applications','Internet & email','File management','Typing skills'], careers:['Junior clerk','Office assistant','Record keeper','Computer lab helper','Govt. office support'], color:'#d1fae5' },
@@ -2479,6 +2505,7 @@ const DEFAULT_SETTINGS = {
   address: 'Near Rescue 1122 Office, Kabal, Swat',
   timing: '2:30 PM – 6:00 PM',
   logo: DEFAULT_LOGO_SRC,
+  themeAccent: 'zinc',
   stats: { students: 500, faculty: 15, campuses: 2, batches: 8, community: 10 }
 };
 
@@ -2552,7 +2579,67 @@ function dbMergeDefaults(parsed) {
     }
     return { ...fallback, ...current };
   });
-  return merged;
+  return applyRequiredContentUpdates(merged);
+}
+
+function appendUnique(list, values) {
+  const current = Array.isArray(list) ? list : [];
+  values.forEach(value => {
+    if (!current.includes(value)) current.push(value);
+  });
+  return current;
+}
+
+function applyRequiredContentUpdates(db) {
+  if (!db?.settings?.themeAccent) db.settings.themeAccent = 'zinc';
+
+  const leaders = Array.isArray(db.leaders) ? db.leaders : [];
+  const namra = leaders.find(l => l.id === 'namra' || /namra ahmad/i.test(l.name || ''));
+  if (namra) {
+    namra.email = 'Namraahmad173@gmail.com';
+    if (!/PhD in Clinical Genetics/i.test(namra.role || '')) {
+      namra.role = ((namra.role || 'Public Relations Officer (PRO)').replace(/\s*\|\s*$/, '') + ' | PhD in Clinical Genetics').trim();
+    }
+    if (!/PhD in Clinical Genetics/i.test(namra.sig || '')) {
+      namra.sig = 'Namra Ahmad\nPublic Relations Officer\nPhD in Clinical Genetics\nPak Scholars College';
+    }
+  }
+
+  const aiman = leaders.find(l => l.id === 'aiman' || /^aiman/i.test(l.name || ''));
+  if (aiman) {
+    aiman.role = (aiman.role || 'Chief Executive Officer (CEO)')
+      .replace(/PhD Scholar Botany/gi, 'PhD in Botany');
+    if (!/PhD in Botany/i.test(aiman.role)) {
+      aiman.role = aiman.role.replace(/\s*\|\s*$/, '') + ' | PhD in Botany';
+    }
+    aiman.sig = (aiman.sig || 'Aiman Mehwish\nChief Executive Officer')
+      .replace(/PhD Scholar Botany/gi, 'PhD in Botany');
+    if (!/PhD in Botany/i.test(aiman.sig)) {
+      aiman.sig += '\nPhD in Botany';
+    }
+  }
+
+  const sema = leaders.find(l => l.id === 'seema' || l.id === 'sema' || /seema|sema/i.test(l.name || ''));
+  if (sema) {
+    if (!/Director/i.test(sema.role || '')) {
+      sema.role = 'Director' + (sema.role ? ' | ' + sema.role : '');
+    }
+    if (!/Director/i.test(sema.sig || '')) {
+      sema.sig = (sema.name || 'Sema') + '\nDirector' + (sema.role && !/Director/i.test(sema.role) ? '\n' + sema.role : '\nPhD Botany');
+    }
+  }
+
+  const zmaLibasStatement = 'Students who successfully complete the Dress Making course at Pak Scholar’s College will gain practical skills in stitching, designing, cutting, and finishing garments. After graduation, they will be capable of starting their own professional dress-making work under their personal brand name, Zma Libas, allowing them to earn independently and build a respected identity in the fashion and clothing field.';
+  const dressMaking = (Array.isArray(db.courses) ? db.courses : []).find(c => c.id === 'dressmaking' || /dress making/i.test(c.name || ''));
+  if (dressMaking) {
+    if (!/Zma Libas/i.test(dressMaking.desc || '')) {
+      dressMaking.desc = ((dressMaking.desc || '').trim() + ' ' + zmaLibasStatement).trim();
+    }
+    dressMaking.highlights = appendUnique(dressMaking.highlights, ['Zma Libas brand-building guidance']);
+    dressMaking.careers = appendUnique(dressMaking.careers, ['Independent Zma Libas clothing identity']);
+  }
+
+  return db;
 }
 
 async function initFirebaseIfConfigured() {
@@ -3061,8 +3148,13 @@ function getWaLink(text) {
 }
 
 // ===================== SETTINGS → DOM =====================
+function applyThemeAccent(themeAccent = 'zinc') {
+  document.body.classList.toggle('theme-purple', themeAccent === 'purple');
+}
+
 function applySettingsToDOM() {
   const s = DB.settings;
+  applyThemeAccent(s.themeAccent || 'zinc');
   const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   const setHref = (id, val) => { const el = document.getElementById(id); if (el && val) el.setAttribute('href', val); };
   const setLogo = (id) => {
@@ -3215,24 +3307,29 @@ function renderLeadershipCards(containerId, limit) {
 function renderLeadershipPage() { renderLeadershipCards('leadershipGrid', 0); }
 
 function leaderCardHTML(l, i) {
-  const avatarContent = l.photo ? `<img src="${l.photo}" alt="${escapeHtml(l.name)}">` : (l.emoji || '👩‍💼');
+  const roleParts = String(l.role || '').split('|').map(part => part.trim()).filter(Boolean);
+  const primaryRole = roleParts[0] || '';
+  const qualifications = roleParts.slice(1);
+  const avatarContent = l.photo ? `<img src="${l.photo}" alt="${escapeHtml(l.name)}">` : (l.emoji || '?????');
   return `
   <div class="leader-card">
     <div class="leader-card-top">
       ${i === 0 ? `<div class="leader-card-rank">Leadership</div>` : ''}
       <div class="leader-avatar">${avatarContent}</div>
       <div class="leader-name">${escapeHtml(l.name)}</div>
-      <div class="leader-role">${escapeHtml((l.role || '').split('|')[0].trim())}</div>
+      <div class="leader-role">${escapeHtml(primaryRole)}</div>
+      ${qualifications.length ? `<div class="leader-meta">${qualifications.map(q => `<span class="leader-meta-pill">${escapeHtml(q)}</span>`).join('')}</div>` : ''}
     </div>
     <div class="leader-card-body">
       <div class="leader-quote-mark">"</div>
       <p class="leader-desc">${escapeHtml(l.shortDesc || '')}</p>
       <div class="leader-links">
-        ${l.linkedin ? `<a class="leader-link" href="${l.linkedin}" target="_blank">🔗 LinkedIn</a>` : ''}
-        ${l.researchgate ? `<a class="leader-link" href="${l.researchgate}" target="_blank">📊 ResearchGate</a>` : ''}
-        ${l.orcid ? `<a class="leader-link" href="${l.orcid}" target="_blank">🆔 ORCID</a>` : ''}
+        ${l.email ? `<a class="leader-link" href="mailto:${escapeHtml(l.email)}">Email</a>` : ''}
+        ${l.linkedin ? `<a class="leader-link" href="${l.linkedin}" target="_blank">?? LinkedIn</a>` : ''}
+        ${l.researchgate ? `<a class="leader-link" href="${l.researchgate}" target="_blank">?? ResearchGate</a>` : ''}
+        ${l.orcid ? `<a class="leader-link" href="${l.orcid}" target="_blank">?? ORCID</a>` : ''}
       </div>
-      <button class="read-more-btn" onclick="openLeaderModal('${l.id}')">📖 Read Full Message</button>
+      <button class="read-more-btn" onclick="openLeaderModal('${l.id}')">?? Read Full Message</button>
     </div>
   </div>`;
 }
@@ -4717,6 +4814,7 @@ function fillSettingsForm() {
   document.getElementById('setEmail').value = s.email;
   document.getElementById('setFacebook').value = s.facebook;
   document.getElementById('setTiming').value = s.timing;
+  document.getElementById('setThemeAccent').value = s.themeAccent || 'zinc';
   document.getElementById('setLogo').value = '';
   document.getElementById('setAddress').value = s.address;
   document.getElementById('setStatStudents').value = s.stats.students;
@@ -4736,6 +4834,7 @@ function saveGeneralSettings() {
     email: document.getElementById('setEmail').value.trim(),
     facebook: document.getElementById('setFacebook').value.trim(),
     timing: document.getElementById('setTiming').value.trim(),
+    themeAccent: document.getElementById('setThemeAccent').value || 'zinc',
     logo: DEFAULT_LOGO_SRC,
     address: document.getElementById('setAddress').value.trim()
   });
